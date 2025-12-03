@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamHomes Real Estate</title>
+  <style>
+    :root {
+      --primary: #c59d5f; /* premium gold */
+      --dark: #1a1a1a; /* elegant black */
+      --muted: #7d7d7d;
+      --card: #ffffff;
+      --bg: #f5f3ee; /* soft luxury beige */
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Inter, system-ui;
+      background: var(--bg);
+      color: var(--dark);
+    }
+    header {
+      background: linear-gradient(90deg, #1a1a1a, #3b3b3b);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    nav {
+      background: #000;
+      padding: 12px 0;
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+    }
+    nav a {
+      color: var(--primary);
+      margin: 0 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .container {
+      width: 92%;
+      max-width: 1250px;
+      margin: 30px auto;
+    }
+
+    .search-box {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 14px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      border-left: 4px solid var(--primary);
+    }
+    .search-box select,
+    .search-box input {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      flex: 1;
+      background: #fafafa;
+    }
+    .search-box button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .search-box button:hover {
+      background: #a8844c;
+    }
+
+    .grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      transition: transform 0.25s;
+      border-bottom: 3px solid var(--primary);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 18px;
+    }
+    .card-content h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: var(--primary);
+    }
+    .card-content p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .inquiry-form {
+      margin-top: 40px;
+      background: var(--card);
+      padding: 26px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      border-left: 4px solid var(--primary);
+    }
+    .inquiry-form input,
+    .inquiry-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+    .inquiry-form button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .inquiry-form button:hover {
+      background: #a8844c;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      margin-top: 40px;
+      border-top: 2px solid #ddd;
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DreamHomes Real Estate</h1>
+    <p>Your Gateway to Luxury Living</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#listings">Listings</a>
+    <a href="#filters">Search</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Search Filters -->
+    <div class="search-box" id="filters">
+      <select>
+        <option>Property Type</option>
+        <option>Apartment</option>
+        <option>Villa</option>
+        <option>Plot</option>
+      </select>
+      <select>
+        <option>Location</option>
+        <option>Delhi</option>
+        <option>Mumbai</option>
+        <option>Bangalore</option>
+      </select>
+      <select>
+        <option>Budget</option>
+        <option>₹20L - ₹50L</option>
+        <option>₹50L - ₹1Cr</option>
+        <option>₹1Cr+</option>
+      </select>
+      <button>Search</button>
+    </div>
+
+    <!-- Property Listings -->
+    <h2 style="margin-top: 30px">Featured Listings</h2>
+    <div class="grid" id="listings">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" />
+        <div class="card-content">
+          <h3>Luxury Villa in Mumbai</h3>
+          <p>4 BHK • Sea View • ₹2.5 Cr</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" />
+        <div class="card-content">
+          <h3>Modern Apartment in Bangalore</h3>
+          <p>3 BHK • Gated Community • ₹85 Lakh</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" />
+        <div class="card-content">
+          <h3>Affordable Home in Delhi</h3>
+          <p>2 BHK • Prime Location • ₹45 Lakh</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inquiry Form -->
+    <div class="inquiry-form" id="contact">
+      <h2>Property Inquiry</h2>
+      <p>Interested in a property? Send us your details.</p>
+      <input type="text" placeholder="Your Name" />
+      <input type="email" placeholder="Email Address" />
+      <input type="text" placeholder="Phone Number" />
+      <textarea rows="4" placeholder="Message"></textarea>
+      <button>Submit Inquiry</button>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 DreamHomes Real Estate • All Rights Reserved
+  </footer>
+
+</body>
+</html>
